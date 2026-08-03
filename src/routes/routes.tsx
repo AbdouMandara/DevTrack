@@ -1,10 +1,7 @@
 import { createBrowserRouter } from "react-router";
-
-function Root() {
-  return <h1>Hello world</h1>;
-}
+import WelcomePage from "../pages/WelcomePage";
 
 export const router = createBrowserRouter([
-  { path: "/", Component: Root },
+  { path: "/", element : <WelcomePage /> },
 ]);
 
