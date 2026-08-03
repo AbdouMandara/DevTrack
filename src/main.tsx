@@ -1,10 +1,12 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import ReactDOM from "react-dom/client";
+import {router} from "./routes/routes";
+import { RouterProvider } from "react-router/dom";
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = document.getElementById("root");
+// Je mets le 'if' a cause de TS qui m'impose le typage de root, mais je sais que root ne sera jamais null car il est dans mon index.html
+if (!root) {
+  throw new Error("Element #root was not found");
+}
+ReactDOM.createRoot(root).render(
+  <RouterProvider router={router} />,
+);
