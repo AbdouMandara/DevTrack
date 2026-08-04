@@ -1,5 +1,5 @@
 import Header from "../components/Header";
-import { ArrowRightIcon, BadgeInfoIcon } from "lucide-react";
+import {  BadgeInfoIcon } from "lucide-react";
 function WelcomePage() {
     return (
         <div className="w-screen h-full">

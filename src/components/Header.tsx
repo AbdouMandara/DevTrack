@@ -1,4 +1,5 @@
 import { FolderCode, CirclePlus } from "lucide-react"
+import { Link } from "react-router"
 function Header(){
 
     return (
@@ -8,7 +9,9 @@ function Header(){
             <a className="btn btn-ghost text-xl"><FolderCode className="inline-block h-5 w-5"/> DevTask</a>
           </div>
           <div className="flex-none">
-            <a className="btn btn-primary"><CirclePlus className="inline-block h-5 w-5"/> Ajouter Projet</a>
+            <Link to="/AddProject" className="btn btn-primary">
+              <CirclePlus className="inline-block h-5 w-5"/> Ajouter Projet
+            </Link>
           </div>
         </div>
         </>
