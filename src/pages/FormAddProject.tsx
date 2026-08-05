@@ -1,31 +1,15 @@
-import uuid from 'react-uuid'
-import Header from "../components/Header";
-import { useState, useEffect } from "react"
-import type Projet from "../types/projet"
 import { useNavigate } from "react-router";
-function FormAddProject() {
-    let navigate = useNavigate();
-    const [projets, setProjets] = useState<Projet[]>([])
-    const [newProjet, setNewProjet] = useState<Projet>()
+import Header from "../components/Header";
+import { addProject } from "../store/ProjetStore";
 
+function FormAddProject() {
+
+    let navigate = useNavigate();
     const onSubmit = async (data:FormData)=>{
-        const newId = uuid()
-        setNewProjet({
-            id_projet : newId,
-            titre_projet : data.get("titre_projet") as string,
-            objectif_projet : data.get("objectif_projet") as string,
-            description_projet : data.get("description_projet") as string,
-            statut_projet : "À faire",
-            progression_projet : 0,
-            type : "Personnel",
-            createdAt: new Date().toISOString(),
-        })
-        setProjets(prev => [...prev, newProjet as Projet])
+        addProject(data)
         navigate('/')
     }
-    useEffect(()=>{
-        console.log('Les projets : ' ,  projets)
-    }, [projets])
+
 
     return (
         <>
