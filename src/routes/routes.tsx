@@ -1,9 +1,9 @@
 import { createBrowserRouter } from "react-router";
-import WelcomePage from "../pages/WelcomePage";
+import HomePage from "../pages/HomePage";
 import FormAddProject from "../pages/FormAddProject";
 
 export const router = createBrowserRouter([
-  { path: "/", element : <WelcomePage /> },
+  { path: "/", element : <HomePage /> },
   { path: "/AddProject", element : <FormAddProject /> },
 ]);
 

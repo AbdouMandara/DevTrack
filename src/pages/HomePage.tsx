@@ -1,7 +1,7 @@
 import Header from "../components/Header";
 import {  BadgeInfoIcon } from "lucide-react";
 import { Projets } from "../store/ProjetStore";
-function WelcomePage() {
+function HomePage() {
     const projets = Projets.state.projets;
 
     return (
@@ -24,7 +24,17 @@ function WelcomePage() {
                         <div className="collapse-title p-0 mb-4">
                             <div className="flex justify-between items-center">
                                 <span className="font-semibold">{projet.titre_projet}</span>
-                                <span className="badge badge-info">{projet.type}</span>
+                                {projet.type === 'Professionnel' &&
+                                    <span className="badge badge-info">{projet.type}</span>
+                                }
+                                {projet.type === 'Personnel' &&
+                                    <span className="badge badge-primary">{projet.type}</span>
+                                }
+                                {projet.type === 'Scolaire' &&
+                                    <span className="badge badge-warning">{projet.type}</span>
+                                }
+
+                                
                             </div>
                         </div>
                         <div className="w-full flex flex-col justify-between gap-2">
@@ -43,4 +53,4 @@ function WelcomePage() {
 
 }
 
-export default WelcomePage;
+export default HomePage;
