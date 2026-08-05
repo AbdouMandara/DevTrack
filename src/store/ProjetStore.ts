@@ -1,6 +1,7 @@
 import uuid from 'react-uuid'
 import type Projet from "../types/projet"
 import { createStore } from "@tanstack/react-store";
+import type { TypeProjet } from "../types/type_projet"
 
 // 1. Définition de l'interface avec un tableau de projets
 interface ProjetState {
@@ -17,6 +18,7 @@ export const Projets = createStore<ProjetState>({
 // 3. Fonction d'ajout de projet
 export const addProject = (data: FormData) => {
   const newId = uuid();
+  const type_user : TypeProjet = data.get('type') as TypeProjet;
   const newProjet: Projet = {
     id_projet: newId,
     titre_projet: data.get("titre_projet") as string,
@@ -24,7 +26,7 @@ export const addProject = (data: FormData) => {
     description_projet: data.get("description_projet") as string,
     statut_projet: "À faire",
     progression_projet: 0,
-    type: "Personnel",
+    type: type_user,
     createdAt: new Date().toISOString(),
   };
 

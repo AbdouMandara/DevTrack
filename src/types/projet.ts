@@ -1,6 +1,7 @@
 import type TimeStamps  from "./timestamps";
+import type { TypeProjet } from "./type_projet";
 // Projet
-type TypeProjet = 'Professionnel' | 'Personnel' | 'Scolaire'
+
 
 export default interface Projet extends TimeStamps{
     id_projet : string; // ca sera un UUID

@@ -37,6 +37,17 @@ function FormAddProject() {
                         </label>
                         <textarea className="textarea w-full" name="description_projet" placeholder="Décris ton projet le monstre des projets !" required></textarea>
                     </div>
+                    <div className="form-control w-full max-w-lg flex flex-col gap-2">
+                        <label className="label place-items-start">
+                            <span className="label-text">Type de projet</span>
+                        </label>
+                        <select defaultValue="Choisir le type de projet" name="type" className="select select-bordered w-full">
+                            <option disabled={true}>Choisir le type de projet</option>
+                            <option value="Personnel">Personnel</option>
+                            <option value="Professionnel">Professionnel</option>
+                            <option value="Scolaire">Scolaire</option>
+                        </select>
+                    </div>
                     <button type="submit" className="btn btn-primary">Créer le projet</button>
                 </form>
             </div>

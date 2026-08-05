@@ -1,0 +1,1 @@
+export type TypeProjet = 'Professionnel' | 'Personnel' | 'Scolaire'
