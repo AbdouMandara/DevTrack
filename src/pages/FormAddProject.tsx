@@ -2,9 +2,12 @@ import uuid from 'react-uuid'
 import Header from "../components/Header";
 import { useState, useEffect } from "react"
 import type Projet from "../types/projet"
+import { useNavigate } from "react-router";
 function FormAddProject() {
+    let navigate = useNavigate();
     const [projets, setProjets] = useState<Projet[]>([])
     const [newProjet, setNewProjet] = useState<Projet>()
+
     const onSubmit = async (data:FormData)=>{
         const newId = uuid()
         setNewProjet({
@@ -18,6 +21,7 @@ function FormAddProject() {
             createdAt: new Date().toISOString(),
         })
         setProjets(prev => [...prev, newProjet as Projet])
+        navigate('/')
     }
     useEffect(()=>{
         console.log('Les projets : ' ,  projets)
