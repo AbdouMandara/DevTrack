@@ -23,34 +23,32 @@ function HomePage() {
                     <div tabIndex={0} className="py-4 px-4 collapse collapse-close bg-base-100 border-base-300 border items-center">
                         <div className="collapse-title p-0 mb-4">
                             <div className="flex justify-between items-center">
-                                <span className="font-semibold">{projet.titre_projet}</span>
+                                <span className="font-semibold">{projet.titre_projet}</span> {/* Pour le titre du projet */}
                                 {projet.type === 'Professionnel' &&
-                                    <span className="badge badge-info">{projet.type}</span>
+                                    <span className="badge badge-info badge-wide">{projet.type}</span>
                                 }
                                 {projet.type === 'Personnel' &&
-                                    <span className="badge badge-primary">{projet.type}</span>
+                                    <span className="badge badge-secondary badge-wide">{projet.type}</span>
                                 }
                                 {projet.type === 'Scolaire' &&
-                                    <span className="badge badge-warning">{projet.type}</span>
+                                    <span className="badge badge-warning badge-wide">{projet.type}</span>
                                 }
-
                                 
                             </div>
                         </div>
                         <div className="w-full flex flex-col justify-between gap-2">
-                            <p className="text-base-content/70 truncate">{projet.description_projet}</p>
+                            <p className="text-base-content/70 truncate">{projet.objectif_projet}</p>
                             <div className="flex items-center gap-2">
                                 <progress className="progress w-[90]" value={projet.progression_projet} max="100"></progress>
                                 <p>{projet.progression_projet}%</p>
                             </div>
-                            <a href="" className="btn btn-info"><BadgeInfoIcon className="h-6 w-6"/> En savoir plus</a>
+                            <a href="" className="btn btn-primary "><BadgeInfoIcon className="h-6 w-6"/> En savoir plus</a>
                         </div>
                     </div>
                 ))}
             </section>
         </div>
     )
-
 }
 
 export default HomePage;

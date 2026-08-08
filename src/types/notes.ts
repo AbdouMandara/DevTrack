@@ -1,4 +1,5 @@
-import type TimeStamps  from "./timestamps";
+import type TimeStamps  from "./timestamps"
+
 // Notes
 export default interface Note extends TimeStamps{
     id_note : string;
