@@ -1,6 +1,7 @@
 import Header from "../components/Header";
 import {  BadgeInfoIcon } from "lucide-react";
 import { Projets } from "../store/ProjetStore";
+import { Link } from "react-router";
 function HomePage() {
     const projets = Projets.state.projets;
 
@@ -42,7 +43,7 @@ function HomePage() {
                                 <progress className="progress w-[90]" value={projet.progression_projet} max="100"></progress>
                                 <p>{projet.progression_projet}%</p>
                             </div>
-                            <a href="" className="btn btn-primary "><BadgeInfoIcon className="h-6 w-6"/> En savoir plus</a>
+                            <Link to={`/Project/${projet.id_projet}`} className="btn btn-primary "><BadgeInfoIcon className="h-6 w-6"/> En savoir plus</Link>
                         </div>
                     </div>
                 ))}
