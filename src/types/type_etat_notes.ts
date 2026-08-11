@@ -1,0 +1,1 @@
+export type etat_notes = "Apprentissage" | "Erreur" 
