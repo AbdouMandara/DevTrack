@@ -18,9 +18,9 @@ function ProjectPage() {
         <main className="p-4">
             <div className="p-4 border-2 border-gray-100 rounded-lg space-y-4">
 
-                <div className="flex justify-between">
+                <div className="flex justify-between items-start">
                     <div>
-                        <h1 className="text-2xl font-bold mb-2">{projet?.titre_projet}</h1>
+                        <a className="text-4xl font-bold mb-2" href={projet?.lien_github}>{projet?.titre_projet}</a>
                         <p className="text-gray-600">{projet?.description_projet}</p>
                     </div>
                     <div className="flex-none">

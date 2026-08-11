@@ -29,6 +29,7 @@ export const addProject = (data: FormData) => {
     type: type_user,
     createdAt: new Date().toISOString(),
     date_line :  new Intl.DateTimeFormat('fr-FR').format(new Date(data.get("date_line") as string)),
+    lien_github : data.get("lien_github") as string
   };
 
   Projets.setState((prev) => {
