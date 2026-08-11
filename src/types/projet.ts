@@ -10,4 +10,5 @@ export default interface Projet extends TimeStamps{
     statut_projet : string;
     progression_projet : number;
     type : TypeProjet;
+    date_line : string;
 }

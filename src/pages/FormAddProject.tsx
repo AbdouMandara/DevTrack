@@ -9,8 +9,7 @@ function FormAddProject() {
         addProject(data)
         navigate('/')
     }
-
-
+    const today = new Date().toISOString().split('T')[0];
     return (
         <>
             <Header />
@@ -36,6 +35,12 @@ function FormAddProject() {
                             <span className="label-text">Description du projet</span>
                         </label>
                         <textarea className="textarea w-full" name="description_projet" placeholder="Décris ton projet le monstre des projets !" required></textarea>
+                    </div>
+                    <div className="form-control w-full max-w-lg flex flex-col gap-2">
+                        <label className="label place-items-start">
+                            <span className="label-text">Date Line</span>
+                        </label>
+                        <input type="date" name="date_line" min={today}  className="input input-bordered w-full" required />
                     </div>
                     <div className="form-control w-full max-w-lg flex flex-col gap-2">
                         <label className="label place-items-start">

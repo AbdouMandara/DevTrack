@@ -28,6 +28,7 @@ export const addProject = (data: FormData) => {
     progression_projet: 0,
     type: type_user,
     createdAt: new Date().toISOString(),
+    date_line :  new Intl.DateTimeFormat('fr-FR').format(new Date(data.get("date_line") as string)),
   };
 
   Projets.setState((prev) => {

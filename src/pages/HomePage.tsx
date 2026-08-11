@@ -1,10 +1,9 @@
 import Header from "../components/Header";
-import {  BadgeInfoIcon } from "lucide-react";
+import {  BadgeInfoIcon, Clock } from "lucide-react";
 import { Projets } from "../store/ProjetStore";
-import { Link } from "react-router";
+import { Link,  } from "react-router";
 function HomePage() {
     const projets = Projets.state.projets;
-
     return (
         <div className="w-screen h-full">
             <Header />
@@ -38,7 +37,13 @@ function HomePage() {
                             </div>
                         </div>
                         <div className="w-full flex flex-col justify-between gap-2">
-                            <p className="text-base-content/70 truncate">{projet.objectif_projet}</p>
+                            <div>
+                                <p className="text-base-content/70 truncate">{projet.objectif_projet}</p>
+                                <div>
+                                    <Clock className="h-4 w-4 inline-block mr-2" />
+                                    <span className="text-sm text-base-content/70">Date limite : {projet.date_line}</span>
+                                </div>
+                            </div>
                             <div className="flex items-center gap-2">
                                 <progress className="progress w-[90]" value={projet.progression_projet} max="100"></progress>
                                 <p>{projet.progression_projet}%</p>
