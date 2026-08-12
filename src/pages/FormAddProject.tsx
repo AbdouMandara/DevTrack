@@ -55,9 +55,9 @@ function FormAddProject() {
                     </div>
                     <div className="form-control w-full max-w-lg flex flex-col gap-2">
                         <label className="label place-items-start">
-                            <span className="label-text">Lien GitHub de ce projet</span>
+                            <span className="label-text">Nom User + nom du repo</span>
                         </label>
-                        <label className="input validator">
+                        <label className="input validator w-full">
                             <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                 <g
                                 strokeLinejoin="round"
@@ -71,15 +71,16 @@ function FormAddProject() {
                                 </g>
                             </svg>
                             <input
-                                type="url"
+                                type="text"
                                 required
                                 placeholder="https://github.com/username/repository"
-                                
-                                pattern="https://github\.com/[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+"
+                                className="input input-bordered w-full"
+                                pattern="[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+"
                                 title="Veuillez entrer une URL valide"
+                                name="lien_repo"
                             />
                         </label>
-                            <p className="validator-hint">Veuillez entrer une URL valide</p>
+                            <p className="validator-hint">Veuillez entrer une chose valide</p>
                     </div>
                     <button type="submit" className="btn btn-primary">Créer le projet</button>
                 </form>

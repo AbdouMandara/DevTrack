@@ -18,6 +18,11 @@ export const Projets = createStore<ProjetState>({
 // 3. Fonction d'ajout de projet
 export const addProject = (data: FormData) => {
   const newId = uuid();
+  const url = data.get("lien_repo") as string;
+  const parties_url = url.split("/");
+  const owner = parties_url[0];
+  const repo = parties_url[1];
+
   const type_user : TypeProjet = data.get('type') as TypeProjet;
   const newProjet: Projet = {
     id_projet: newId,
@@ -29,7 +34,7 @@ export const addProject = (data: FormData) => {
     type: type_user,
     createdAt: new Date().toISOString(),
     date_line :  new Intl.DateTimeFormat('fr-FR').format(new Date(data.get("date_line") as string)),
-    lien_github : data.get("lien_github") as string
+    lien_github_image : `https://opengraph.githubassets.com/1/${owner}/${repo}` as string
   };
 
   Projets.setState((prev) => {

@@ -2,8 +2,8 @@ import { Cog } from "lucide-react"
 function FonctionnaliteSection() {
     return (
         <>
-        <label className="tab">
-                        <input type="radio" name="my_tabs_4" />
+                    <label className="tab">
+                        <input type="radio" name="my_tabs_4" defaultChecked />
                         <Cog className="size-4 me-2"/>  
                         Fonctionnalites
                     </label>
