@@ -28,7 +28,7 @@ function ProjectPage() {
                                 <details>
                                 <summary>Parametres <Settings className="h-4 w-4"/></summary>
                                 <ul className="bg-base-100 rounded-t-none p-2 space-y-2">
-                                    <li><a className="link-warning ">Modifier</a></li>
+                                    <li><a className="link-warning">Modifier</a></li>
                                     <li><a className="link-error">Supprimer</a></li>
                                 </ul>
                                 </details>
